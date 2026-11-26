@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<title>ch9-2使用CSS製作多層級選單(2)</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+ul {
+    margin: 0;
+    padding: 0;
+    list-style-type: none;
+}
+.menu {
+    font-family: '標楷體', 'DFKai-SB', serif;
+    font-size: 20px;
+}
+.menu > li {
+    float: left;
+    margin-right: 4px;
+}
+.menu li {
+    position: relative;
+    padding: 0px;
+    border: 2px solid #2b6cb0;
+    border-radius: 5%;
+    min-width: 120px;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease;
+}
+.menu li:hover {
+    border-color: #163e63;
+}
+.menu ul {
+    position: absolute;
+    z-index: 10;
+    top: 105%;
+    left: 5%;
+    display: none;
+}
+.menu > li > ul::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: 0;
+    right: 0;
+    height: 12px;
+}
+.menu ul li {
+    margin-bottom: 2px;
+}
+.menu ul li > ul {
+    z-index: 20;
+    top: 5%;
+    left: 105%;
+}
+.menu ul li > ul::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -12px;
+    width: 14px;
+    bottom: 0;
+}
+.menu a {
+    display: block;
+    padding: 10px;
+    text-decoration: none;
+    background-color: #cfe8f7;
+    background-image: url(img/btn1.png);
+    background-size: cover;
+    color: black;
+    border-radius: 5%;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+.menu a:hover {
+    background-color: #2b6cb0;
+    background-image: url(img/btn2.png);
+    background-size: cover;
+    color: white;
+}
+.menu li:hover > ul {
+    display: block;
+}
+</style>
+</head>
+<body>
+<ul class="menu">
+    <li><a href="#">台北景點</a>
+        <ul>
+            <li><a href="#">台北101</a></li>
+            <li><a href="#">迪化街</a></li>
+            <li><a href="#">士林夜市</a></li>
+        </ul>
+    </li>
+    <li><a href="#">澎湖景點</a>
+        <ul>
+            <li><a href="#">跨海大橋</a></li>
+            <li><a href="#">沙灘</a></li>
+            <li><a href="#">觀音亭</a></li>
+        </ul>
+    </li>
+    <li><a href="#">台南景點</a>
+        <ul>
+            <li><a href="#">赤崁樓</a></li>
+            <li><a href="#">台南孔廟</a></li>
+            <li><a href="#">台南小吃&gt;&gt;</a>
+                <ul>
+                    <li><a href="#">八寶冰</a></li>
+                    <li><a href="#">蚵仔煎</a></li>
+                    <li><a href="#">米糕</a></li>
+                    <li><a href="#">牛肉湯</a></li>
+                    <li><a href="#">肉燥飯</a></li>
+                </ul>
+            </li>
+        </ul>
+    </li>
+</ul>
+</body>
+</html>
